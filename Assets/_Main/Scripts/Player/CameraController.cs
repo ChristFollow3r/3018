@@ -30,6 +30,8 @@ public class CameraController : MonoBehaviour
 
         transform.rotation = rotation;
     }
+
+    // TODO: Add camera sphereCast to snap back into a safe position when something gets between the player and the camera
 }
 
 

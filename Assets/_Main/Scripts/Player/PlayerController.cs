@@ -2,18 +2,19 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-
+    #region Variables
     [Header("Controller Settings")]
     [SerializeField] private float speed = 7f;
     [SerializeField] private float jumpForce = 4f;
     [Header("Others")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private LayerMask mask;
+    [HideInInspector] public InputSystem_Actions input;
+    [HideInInspector] public bool isGrounded;
     private Rigidbody rb;
     private CapsuleCollider collider;
-    private InputSystem_Actions input;
     private bool hasJumped;
-    private bool isGrounded;
+    #endregion
 
     void Awake()
     {

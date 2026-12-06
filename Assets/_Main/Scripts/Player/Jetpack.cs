@@ -20,6 +20,6 @@ public class Jetpack : MonoBehaviour
 
     void PropulseUp()
     {
-        if (controller)
+        // if (controller) {}
     }
 }

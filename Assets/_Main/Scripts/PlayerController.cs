@@ -6,7 +6,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 7f;
     [SerializeField] private Camera playerCamera;
     private Rigidbody rb;
-    private InputSystem_Actions input;
+    public InputSystem_Actions input;
 
     void Awake()
     {

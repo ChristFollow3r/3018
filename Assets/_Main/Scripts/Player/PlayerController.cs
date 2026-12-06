@@ -3,14 +3,22 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
 
+    [Header("Controller Settings")]
     [SerializeField] private float speed = 7f;
+    [SerializeField] private float jumpForce = 4f;
+    [Header("Others")]
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private LayerMask mask;
     private Rigidbody rb;
+    private CapsuleCollider collider;
     private InputSystem_Actions input;
+    private bool hasJumped;
+    private bool isGrounded;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        collider = GetComponentInChildren<CapsuleCollider>();
     }
 
     void Start()
@@ -19,9 +27,23 @@ public class PlayerController : MonoBehaviour
         input.Enable();
     }
 
+    void Update()
+    {
+        Vector3 origin = collider.bounds.center;
+        float radius = collider.radius * 0.9f;
+        float distance = collider.bounds.extents.y - collider.radius + 0.1f;
+        isGrounded = Physics.SphereCast(origin, radius, Vector3.down, out RaycastHit hit , distance, mask);
+
+        if (input.Player.Jump.WasPerformedThisFrame() && isGrounded)
+        {
+            hasJumped = true;
+        }
+    }
+
     void FixedUpdate()
     {
         Locomotion();
+        Jump();
     }
 
     void Locomotion()
@@ -48,5 +70,14 @@ public class PlayerController : MonoBehaviour
             rb.MoveRotation(Quaternion.Slerp(rb.rotation, target, 15f * Time.fixedDeltaTime));
         }
 
+    }
+
+    void Jump()
+    {
+        if (!hasJumped) return;
+
+        rb.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
+        hasJumped = false;
+        Debug.Log("Jumped");
     }
 }

@@ -671,7 +671,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 7
+  jumpForce: 4
   playerCamera: {fileID: 330585545}
+  mask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &1507105051
 GameObject:
   m_ObjectHideFlags: 0
@@ -683,7 +687,7 @@ GameObject:
   - component: {fileID: 1507105054}
   - component: {fileID: 1507105053}
   - component: {fileID: 1507105052}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}

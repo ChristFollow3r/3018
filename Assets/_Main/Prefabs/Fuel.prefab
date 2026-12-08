@@ -63,6 +63,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 183bee7496d544443bef944c86d3d0e0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1794822095330268229}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 183bee7496d544443bef944c86d3d0e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5288470934063211904}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 183bee7496d544443bef944c86d3d0e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6263637367710701436}
   m_SourcePrefab: {fileID: 100100000, guid: 183bee7496d544443bef944c86d3d0e0, type: 3}
 --- !u!1 &4131773744483632241 stripped
 GameObject:
@@ -96,3 +102,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5288470934063211904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4131773744483632241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea7f1eda24daa7a4eb6d1a781a9a2223, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpBehavior
+  pickUp: {fileID: 11400000, guid: 0a61bd0f77e58fd43a91b785c2990f18, type: 2}
+--- !u!65 &6263637367710701436
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4131773744483632241}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.61747813, y: 0.8503951, z: 0.6174833}
+  m_Center: {x: 0.000000044703484, y: 0.42519057, z: 0}

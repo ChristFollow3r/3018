@@ -15,7 +15,7 @@ public class PickUpBehavior : MonoBehaviour
         
     }
 
-    public int Amount()
+    public int GetAmount()
     {
         StartCoroutine(DestroyPickUp());
         return pickUp.amount;

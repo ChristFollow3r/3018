@@ -48,7 +48,7 @@ public class Jetpack : MonoBehaviour
         }
     }
     #endregion
-    private void Propulse()
+    private void Propulse() // TODO: Reset linearVelocity.y in the rigidbody whenever space is pressed
     {
         currentFuelAmount -= Time.deltaTime;
         rb.AddForce(Vector3.up * impulseForce, ForceMode.Force);

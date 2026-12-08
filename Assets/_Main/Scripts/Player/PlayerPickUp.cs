@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class PlayerPickUp : MonoBehaviour
 {
     [SerializeField] private LayerMask mask;
+    //public event Action<PickUp> onItemPickedUp;
     private PlayerController controller;
     private CapsuleCollider playerCollider;
     void Start()
@@ -27,12 +29,13 @@ public class PlayerPickUp : MonoBehaviour
 
         foreach (var item in items)
         {
-            if (item.collider.GetComponent<PickUpBehavior>())
-            {
-                int amount = item.collider.GetComponent<PickUpBehavior>().GetAmount();
-                Debug.Log("Picked up item");
-                // TODO: Call on inventory events
-            }
+            // var current = item.collider.GetComponent<PickUpBehavior>();
+
+            // if (current != null)
+            // {
+            //     onItemPickedUp?.Invoke(current.GetPickUp());
+            //     Debug.Log("Picked up item");
+            // }
         }
     }
 }

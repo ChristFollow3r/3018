@@ -4,17 +4,17 @@ public class PlayerPickUp : MonoBehaviour
 {
     [SerializeField] private LayerMask mask;
     private PlayerController controller;
-    private CapsuleCollider collider;
+    private CapsuleCollider playerCollider;
     void Start()
     {
         controller = GetComponent<PlayerController>();
-        collider = GetComponentInChildren<CapsuleCollider>();
+        playerCollider = GetComponentInChildren<CapsuleCollider>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (controller.input.Player.Interact.WasPerformedThisFrame())
+        if (controller.input.Player.Interact.WasPressedThisFrame())
         {
             Debug.Log("Pressed interact");
             PickUpItem();
@@ -23,7 +23,7 @@ public class PlayerPickUp : MonoBehaviour
 
     void PickUpItem()
     {
-        RaycastHit[] items = Physics.BoxCastAll(collider.bounds.center, Vector3.one * 2f, transform.forward, transform.rotation, 3f, mask);
+        RaycastHit[] items = Physics.BoxCastAll(playerCollider.bounds.center, Vector3.one * 2f, transform.forward, transform.rotation, 3f, mask);
 
         foreach (var item in items)
         {

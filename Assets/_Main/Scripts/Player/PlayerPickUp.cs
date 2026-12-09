@@ -1,16 +1,20 @@
-using System;
 using UnityEngine;
 
 public class PlayerPickUp : MonoBehaviour
 {
     [SerializeField] private LayerMask mask;
-    //public event Action<PickUp> onItemPickedUp;
+    [SerializeField] private PlayerInventory playerInventory;
     private PlayerController controller;
     private CapsuleCollider playerCollider;
+
     void Start()
     {
         controller = GetComponent<PlayerController>();
         playerCollider = GetComponentInChildren<CapsuleCollider>();
+        if (playerInventory == null)
+        {
+            playerInventory = GetComponent<PlayerInventory>();
+        }
     }
 
     // Update is called once per frame
@@ -29,13 +33,12 @@ public class PlayerPickUp : MonoBehaviour
 
         foreach (var item in items)
         {
-            // var current = item.collider.GetComponent<PickUpBehavior>();
-
-            // if (current != null)
-            // {
-            //     onItemPickedUp?.Invoke(current.GetPickUp());
-            //     Debug.Log("Picked up item");
-            // }
+            var worldItem = item.collider.GetComponent<WorldItem>();
+            if (worldItem != null && playerInventory.TryAddItem(worldItem.itemDefinition))
+            {
+                worldItem.PickUpItem();
+                Debug.Log("Picked up item");
+            }
         }
     }
 }

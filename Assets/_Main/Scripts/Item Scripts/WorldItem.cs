@@ -22,6 +22,7 @@ public class WorldItem : MonoBehaviour
     private IEnumerator DestroyWorldItem()
     {
         yield return new WaitForSeconds(0.1f);
+        Debug.Log("Item should be destroyed right after this log");
         Destroy(gameObject);
     }
 }

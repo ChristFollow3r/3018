@@ -5,6 +5,7 @@ public class PlayerInventory : MonoBehaviour
     private const int InventorySize = 15;
     public InventorySlot[] inventory;
 
+    #region Unity methods
     void Awake()
     {
         inventory = new InventorySlot[InventorySize];
@@ -13,6 +14,10 @@ public class PlayerInventory : MonoBehaviour
             inventory[i] = new InventorySlot();
         }
     }
+
+    #endregion
+
+    #region Inventory operations
 
     public bool TryAddItem(ItemDefinition itemDefinition)
     {
@@ -51,4 +56,6 @@ public class PlayerInventory : MonoBehaviour
     {
         
     }
+
+    #endregion
 }

@@ -16,16 +16,15 @@ public class PlayerInventory : MonoBehaviour
 
     public bool TryAddItem(ItemDefinition itemDefinition)
     {
-        if (itemDefinition == null || itemDefinition.gatherAmount <= 0 || itemDefinition.maxStackSize <= 0)
+        if (itemDefinition == null)
         {
-            Debug.LogWarning("Cannot add an item with an invalid definition or amount.");
+            Debug.LogWarning("Cannot add an item with an invalid definition.");
             return false;
         }
 
         foreach (var slot in inventory)
         {
-            if (slot.itemDefinition == itemDefinition &&
-                slot.currentAmount + itemDefinition.gatherAmount <= itemDefinition.maxStackSize)
+            if (slot.itemDefinition == itemDefinition && slot.currentAmount + itemDefinition.gatherAmount <= itemDefinition.maxStackSize)
             {
                 slot.currentAmount += itemDefinition.gatherAmount;
                 Debug.Log("Added " + itemDefinition.id + " to an occupied inventory slot. Added: " + itemDefinition.gatherAmount);
@@ -35,7 +34,7 @@ public class PlayerInventory : MonoBehaviour
         
         foreach (var slot in inventory)
         {
-            if (slot.itemDefinition == null && itemDefinition.gatherAmount <= itemDefinition.maxStackSize)
+            if (slot.itemDefinition == null)
             {
                 slot.itemDefinition = itemDefinition;
                 slot.currentAmount = itemDefinition.gatherAmount;
@@ -44,7 +43,7 @@ public class PlayerInventory : MonoBehaviour
             }
         }
 
-        Debug.LogWarning("Inventory is full or the item amount exceeds the maximum stack amount.");
+        Debug.LogWarning("Inventory is full.");
         return false;
     }
 

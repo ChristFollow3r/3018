@@ -9,7 +9,6 @@ public class WorldItem : MonoBehaviour
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         
@@ -19,7 +18,6 @@ public class WorldItem : MonoBehaviour
     {
         StartCoroutine(DestroyWorldItem());
     }
-
 
     private IEnumerator DestroyWorldItem()
     {

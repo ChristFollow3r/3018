@@ -1,10 +1,12 @@
 using UnityEngine;
+using System;
 
 public class PlayerInventory : MonoBehaviour
 {
     private const int InventorySize = 15;
     public int size => InventorySize;
     public InventorySlot[] inventory;
+    public event Action<ItemDefinition> onInventoryChanged;
 
     #region Unity methods
     void Awake()
@@ -34,6 +36,7 @@ public class PlayerInventory : MonoBehaviour
             {
                 slot.currentAmount += itemDefinition.gatherAmount;
                 Debug.Log("Added " + itemDefinition.id + " to an occupied inventory slot. Added: " + itemDefinition.gatherAmount);
+                onInventoryChanged?.Invoke(itemDefinition);
                 return true;
             }
         }
@@ -45,6 +48,7 @@ public class PlayerInventory : MonoBehaviour
                 slot.itemDefinition = itemDefinition;
                 slot.currentAmount = itemDefinition.gatherAmount;
                 Debug.Log("Added " + itemDefinition.id + " to a new inventory slot. Added: " + itemDefinition.gatherAmount);
+                onInventoryChanged?.Invoke(itemDefinition);
                 return true;
             }
         }

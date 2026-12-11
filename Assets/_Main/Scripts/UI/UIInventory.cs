@@ -4,6 +4,16 @@ public class UIInventory : MonoBehaviour
 {
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private GameObject slot;
+
+    void OnEnable()
+    {
+        inventory.onInventoryChanged += UpdateSlots;
+    }
+
+    void OnDisable()
+    {
+        inventory.onInventoryChanged -= UpdateSlots;
+    }
     void Start()
     {
         if (inventory == null || slot == null)
@@ -16,6 +26,16 @@ public class UIInventory : MonoBehaviour
         {
             Instantiate(slot, transform, false);
         }
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void UpdateSlots(ItemDefinition itemDefinition)
+    {
+        
     }
 
 }

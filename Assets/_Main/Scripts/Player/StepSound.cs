@@ -7,12 +7,8 @@ public class StepSound : MonoBehaviour
     [SerializeField] private AudioClip[] grassStep;
     [SerializeField] private AudioClip[] dirtStep;
     [SerializeField] private AudioClip[] sandStep;
-    void Update()
-    {
-        
-    }
 
-    public void PlaySteepSound()
+    private void PlayStepSound()
     {
         var data = terrain.terrainData;
         var local = transform.position - terrain.transform.position;
@@ -43,4 +39,11 @@ public class StepSound : MonoBehaviour
         }
        
     }
+
+    public void Footstep(AnimationEvent e) // Dam it works. TODO: Check if the player is grounded to play the sound
+    {
+        if (e.animatorClipInfo.weight < 0.5f) return;
+        PlayStepSound();
+    }
+
 }

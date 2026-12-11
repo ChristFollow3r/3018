@@ -4,7 +4,7 @@ using UnityEngine;
 public class ItemDefinition : ScriptableObject
 {
     public string id;
-    public Texture2D icon;
+    public Sprite icon;
     public int gatherAmount;
     [Min(1)] public int maxStackSize = 99;
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerInventory : MonoBehaviour
 {
     private const int InventorySize = 15;
+    public int size => InventorySize;
     public InventorySlot[] inventory;
 
     #region Unity methods

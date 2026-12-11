@@ -319,7 +319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d4a0b68ca12854c98219dea009af9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIInventory
-  inventory: {fileID: 2038935246}
+  pDataInventory: {fileID: 2038935246}
   slot: {fileID: 6477910333971132127, guid: 175f599ec0755ba4c8333719acdfda60, type: 3}
 --- !u!114 &193728300
 MonoBehaviour:

@@ -6,6 +6,7 @@ public class Jetpack : MonoBehaviour
     private PlayerController controller;
     private Rigidbody rb;
     private bool isRepaired = false;
+    [SerializeField] RepairController jetpackRepairController;
 
     #region Jetpack Variables
     [Header("Jetpack Settings")]
@@ -25,12 +26,16 @@ public class Jetpack : MonoBehaviour
     }
     void OnEnable()
     {
-        onFuelRecharge += FillJetpackTank;
+        onFuelRecharge += FillJetpackTank; // I don't like this
+        jetpackRepairController.onJetpackRepaired += RepairJetpack;
+
     }
 
     void Onsable()
     {
         onFuelRecharge -= FillJetpackTank;
+
+        jetpackRepairController.onJetpackRepaired -= RepairJetpack;
     }
     void Start()
     {
@@ -53,6 +58,11 @@ public class Jetpack : MonoBehaviour
     {
         currentFuelAmount -= Time.deltaTime;
         rb.AddForce(Vector3.up * impulseForce, ForceMode.Force);
+    }
+
+    private void RepairJetpack()
+    {
+        isRepaired = true;
     }
 
     private void FillJetpackTank(float amount)

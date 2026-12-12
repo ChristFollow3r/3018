@@ -57,9 +57,24 @@ public class PlayerInventory : MonoBehaviour
         return false;
     }
 
-    void ConsumeItem()
+    public bool TryConsumeItem(ItemDefinition itemDefinition, int amount)
     {
-        
+        if (itemDefinition == null  || amount < 0)
+        {
+            return false;
+        }
+
+        foreach (var item in inventory)
+        {
+            if (item.itemDefinition == itemDefinition && item.currentAmount >= amount)
+            {
+                item.itemDefinition = null;
+                item.currentAmount = 0;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     #endregion

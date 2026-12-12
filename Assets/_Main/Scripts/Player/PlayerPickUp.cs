@@ -29,7 +29,8 @@ public class PlayerPickUp : MonoBehaviour
 
     void PickUpItem()
     {
-        RaycastHit[] items = Physics.BoxCastAll(playerCollider.bounds.center, Vector3.one * 2f, transform.forward, transform.rotation, 3f, mask);
+        RaycastHit[] items = Physics.BoxCastAll(playerCollider.bounds.center, Vector3.one * 2f, transform.forward, transform.rotation, 3f, mask); // TODO: Change this into a sphereCollider
+        // It's shit
 
         foreach (var item in items)
         {

@@ -28,13 +28,11 @@ public class Jetpack : MonoBehaviour
     {
         onFuelRecharge += FillJetpackTank; // I don't like this
         jetpackRepairController.onJetpackRepaired += RepairJetpack;
-
     }
 
     void Onsable()
     {
         onFuelRecharge -= FillJetpackTank;
-
         jetpackRepairController.onJetpackRepaired -= RepairJetpack;
     }
     void Start()
@@ -63,6 +61,7 @@ public class Jetpack : MonoBehaviour
     private void RepairJetpack()
     {
         isRepaired = true;
+        Debug.Log("The jetcpack has been repaired");
     }
 
     private void FillJetpackTank(float amount)

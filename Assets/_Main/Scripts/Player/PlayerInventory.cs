@@ -59,22 +59,50 @@ public class PlayerInventory : MonoBehaviour
 
     public bool TryConsumeItem(ItemDefinition itemDefinition, int amount)
     {
-        if (itemDefinition == null  || amount < 0)
+        if (itemDefinition == null || amount <= 0)
         {
             return false;
         }
 
+        int availableAmount = 0;
         foreach (var item in inventory)
         {
-            if (item.itemDefinition == itemDefinition && item.currentAmount >= amount)
+            if (item.itemDefinition == itemDefinition)
             {
-                item.itemDefinition = null;
-                item.currentAmount = 0;
-                return true;
+                availableAmount += item.currentAmount;
             }
         }
 
-        return false;
+        if (availableAmount < amount)
+        {
+            return false;
+        }
+
+        int remainingAmount = amount;
+        foreach (var item in inventory)
+        {
+            if (item.itemDefinition != itemDefinition)
+            {
+                continue;
+            }
+
+            int amountToConsume = Mathf.Min(item.currentAmount, remainingAmount);
+            item.currentAmount -= amountToConsume;
+            remainingAmount -= amountToConsume;
+
+            if (item.currentAmount == 0)
+            {
+                item.itemDefinition = null;
+            }
+
+            if (remainingAmount == 0)
+            {
+                break;
+            }
+        }
+
+        onInventoryChanged?.Invoke();
+        return true;
     }
 
     #endregion

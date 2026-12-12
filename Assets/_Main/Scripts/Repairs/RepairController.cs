@@ -1,15 +1,19 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class RepairController : MonoBehaviour
 {
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerController controller;
     [SerializeField] private RepairRecipe jetpackRepair;
+    [SerializeField] private float interactDistance = 2f;
     public event Action onJetpackRepaired;
+    private bool repairComplete;
+
     void Start()
     {
-        
+        StartCoroutine(CheckPlayerDistance());
     }
     void Update()
     {
@@ -18,36 +22,57 @@ public class RepairController : MonoBehaviour
 
     private void RepairJetpack()
     {
-        for (int i = 0; i < jetpackRepair.ingredients.Capacity; i++)
+        if (repairComplete)
         {
-            if (inventory.TryConsumeItem(jetpackRepair.ingredients[i].item, jetpackRepair.ingredients[i].amount))
+            return;
+        }
+
+        var ingredients = jetpackRepair.ingredients;
+
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            RepairIngredient ingredient = ingredients[i];
+
+            if (!ingredient.hasFilledAmount && inventory.TryConsumeItem(ingredient.item, ingredient.amount))
             {
-                jetpackRepair.ingredients[i].hasFilledAmount = true;
+                ingredient.hasFilledAmount = true;
             }
+                
         }
 
         int achieved = 0;
 
-        for (int i = 0; i < jetpackRepair.ingredients.Capacity; i++)
+        for (int i = 0; i < ingredients.Count; i++)
         {
-            if (jetpackRepair.ingredients[i].hasFilledAmount == true)
-            {
-                achieved++;
-            }
+            if (ingredients[i].hasFilledAmount) achieved++;
         }
 
-        if (achieved == jetpackRepair.ingredients.Capacity)
+        if (ingredients.Count > 0 && achieved == ingredients.Count)
         {
+            repairComplete = true;
             onJetpackRepaired?.Invoke();
         }
     }
 
-    void OnTriggerEnter()
+    private void FillJetpackTank()
     {
-        if (controller.input.Player.Interact.WasPressedThisFrame())
+        
+    }
+
+    private IEnumerator CheckPlayerDistance()
+    {
+        while (true)
         {
-            RepairJetpack();
+            if (Vector3.Distance(controller.gameObject.transform.position, transform.position) <= interactDistance )
+            {
+                if (controller.input.Player.Interact.IsPressed())
+                {
+                    RepairJetpack();
+                }
+            }
+            yield return new WaitForSeconds(0.2f);
         }
     }
+
 
 }

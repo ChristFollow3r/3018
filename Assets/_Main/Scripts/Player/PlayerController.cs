@@ -79,6 +79,5 @@ public class PlayerController : MonoBehaviour
 
         rb.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
         hasJumped = false;
-        Debug.Log("Jumped");
     }
 }

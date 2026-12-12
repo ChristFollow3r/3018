@@ -22,7 +22,6 @@ public class PlayerPickUp : MonoBehaviour
     {
         if (controller.input.Player.Interact.WasPressedThisFrame())
         {
-            Debug.Log("Pressed interact");
             PickUpItem();
         }
     }
@@ -38,7 +37,6 @@ public class PlayerPickUp : MonoBehaviour
             if (worldItem != null && playerInventory.TryAddItem(worldItem.itemDefinition))
             {
                 worldItem.PickUpItem();
-                Debug.Log("Picked up item");
             }
         }
     }

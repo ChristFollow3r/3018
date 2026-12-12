@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7886714574918004611}
   - component: {fileID: 8941659271288591750}
   - component: {fileID: 6136204982417567073}
-  - component: {fileID: 2413814824899365229}
+  - component: {fileID: 4432448980842267482}
   m_Layer: 0
   m_Name: WorkStation
   m_TagString: Untagged
@@ -136,7 +136,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.2635803, y: 2.682114, z: 4.092346}
   m_Center: {x: -0.0037384033, y: 1.3235701, z: 0.013092041}
---- !u!114 &2413814824899365229
+--- !u!114 &4432448980842267482
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -145,9 +145,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 674296255337780776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc0c9280ef7d6fe4291cfeaa7ed12ed2, type: 3}
+  m_Script: {fileID: 11500000, guid: 357cdbbcfee18334da5bfeabcefc3dd0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RepairController
+  m_EditorClassIdentifier: Assembly-CSharp::RepairStation
+  recipe: {fileID: 0}
   inventory: {fileID: 0}
-  controller: {fileID: 0}
-  jetpackRepair: {fileID: 0}
+  player: {fileID: 0}
+  interactDistance: 2
+  onRepaired:
+    m_PersistentCalls:
+      m_Calls: []

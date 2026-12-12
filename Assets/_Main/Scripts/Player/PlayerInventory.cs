@@ -57,6 +57,16 @@ public class PlayerInventory : MonoBehaviour
         return false;
     }
 
+    public int CountOf(ItemDefinition item)
+    {
+        int total = 0;
+        foreach (var slot in inventory)
+        {
+            if (slot.itemDefinition == item) total += slot.currentAmount;
+        }
+        return total;
+    }
+
     public bool TryConsumeItem(ItemDefinition itemDefinition, int amount)
     {
         if (itemDefinition == null || amount <= 0)

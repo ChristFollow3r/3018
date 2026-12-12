@@ -32,7 +32,7 @@ public class UIController : MonoBehaviour
 
     private void HandleKeyboardBinds() // TODO: All UI that can be triggered with keyboard shortcuts will be called from here
     {
-        if (controller.input.Player.OpenInventory.WasPressedThisFrame())
+        if (controller.input.Player.OpenInventory.WasPressedThisFrame()) // TODO: Make quit also with esc
         {
             ToggleInventoryGrid();
         }

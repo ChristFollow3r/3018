@@ -6,7 +6,6 @@ public class RepairIngredient
 {
     public ItemDefinition item;
     [Min(1)] public int amount = 1;
-    public bool hasFilledAmount = false;
 }
 
 [CreateAssetMenu(fileName = "RepairRecipe", menuName = "Scriptable Objects/RepairRecipe")]

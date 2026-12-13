@@ -17,7 +17,11 @@ public class UIStation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        EnableCanvasGroup(!repairStation.isFarFromPlayer);
+
+        if (!repairStation.isRepaired)
+        {
+            EnableCanvasGroup(!repairStation.isFarFromPlayer);    
+        }
     }
     private void EnableCanvasGroup(bool enable)
     {

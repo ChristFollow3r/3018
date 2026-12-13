@@ -8,7 +8,7 @@ public class RepairStation : MonoBehaviour
     [SerializeField] private float interactDistance = 4f;
     public UnityEvent onRepaired;
     public bool isFarFromPlayer;
-    private bool isRepaired;
+    public bool isRepaired;
 
     void Update()
     {

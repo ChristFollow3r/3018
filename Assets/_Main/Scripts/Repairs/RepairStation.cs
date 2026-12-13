@@ -5,16 +5,17 @@ public class RepairStation : MonoBehaviour
     [SerializeField] private RepairRecipe recipe;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerController player;
-    [SerializeField] private float interactDistance = 2f;
+    [SerializeField] private float interactDistance = 4f;
     public UnityEvent onRepaired;
-
+    public bool isFarFromPlayer;
     private bool isRepaired;
 
     void Update()
     {
+        isFarFromPlayer = (player.transform.position - transform.position).sqrMagnitude > interactDistance * interactDistance;
         if (isRepaired) return;
         if (!player.input.Player.Interact.WasPressedThisFrame()) return;
-        if ((player.transform.position - transform.position).sqrMagnitude > interactDistance * interactDistance) return;
+        if (isFarFromPlayer) return;
 
         TryRepair();
     }
@@ -34,4 +35,5 @@ public class RepairStation : MonoBehaviour
         isRepaired = true;
         onRepaired.Invoke();
     }
+
 }

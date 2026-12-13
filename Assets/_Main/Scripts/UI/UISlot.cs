@@ -29,4 +29,12 @@ public class UISlot : MonoBehaviour
         icon.enabled = true;
         amount.enabled = true;
     }
+
+    public void SetRequirement(Sprite sprite, int current, int needed)
+    {
+        icon.sprite = sprite;
+        icon.enabled = true;
+        amount.text = current + "/" + needed;
+        amount.enabled = true;
+    }
 }

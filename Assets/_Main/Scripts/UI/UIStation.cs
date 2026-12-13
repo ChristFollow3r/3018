@@ -59,6 +59,11 @@ public class UIStation : MonoBehaviour
 
     private void AddNewObjective(RepairRecipe recipe)
     {
+        if (slots != null)
+        {
+            foreach (var slot in slots) Destroy(slot.gameObject);
+        }
+
         slots = new UISlot[recipe.ingredients.Count];
 
         for (int i = 0; i < recipe.ingredients.Count; i++)

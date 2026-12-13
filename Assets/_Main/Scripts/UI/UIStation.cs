@@ -1,9 +1,10 @@
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UIStation : MonoBehaviour
 {
-    [SerializeField] private RepairRecipe repairRecipe;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TextMeshProUGUI objectiveUI;
     [SerializeField] private Objective objective;
@@ -11,48 +12,65 @@ public class UIStation : MonoBehaviour
     private UISlot[] slots;
     private CanvasGroup canvasGroup;
     private RepairStation repairStation;
+
+    #region Unity events 
+    void OnEnable()
+    {
+        inventory.onInventoryChanged += UpdateSlots;
+    }
+
+    void OnDisable()
+    {
+        inventory.onInventoryChanged -= UpdateSlots;
+    }
     void Start()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         repairStation = GetComponentInParent<RepairStation>();
         objectiveUI.text = objective.objective;
-        slots = new UISlot[repairRecipe.ingredients.Count];
 
-        for (int i = 0; i < repairRecipe.ingredients.Count; i++)
-        {
-            slots[i] = Instantiate(slot, transform);
-            var rIngredient = repairRecipe.ingredients[i];
-            slots[i].SetRequirement(rIngredient.item.icon, inventory.CountOf(rIngredient.item), rIngredient.amount);
-        }
-
+        AddNewObjective(repairStation.recipe);
         EnableCanvasGroup(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-
         if (!repairStation.isRepaired)
         {
-            EnableCanvasGroup(!repairStation.isFarFromPlayer); 
-            if (!!repairStation.isFarFromPlayer)
-            {
-                UpdateSlots();
-            }   
-        }
-        
+            EnableCanvasGroup(!repairStation.isFarFromPlayer);   
+        }     
     }
+
+    #endregion
     private void EnableCanvasGroup(bool enable)
     {
         canvasGroup.alpha = enable == true ? 1 : 0;
     }
 
-    private void UpdateSlots()
+    public void UpdateSlots()
     {
-        for (int i = 0; i < repairRecipe.ingredients.Count; i++)
+        for (int i = 0; i < repairStation.recipe.ingredients.Count; i++)
         {
-            var rIngredient = repairRecipe.ingredients[i];
+            var rIngredient = repairStation.recipe.ingredients[i];
             slots[i].SetRequirement(rIngredient.item.icon, inventory.CountOf(rIngredient.item), rIngredient.amount);
         }
+    }
+
+    private void AddNewObjective(RepairRecipe recipe)
+    {
+        slots = new UISlot[recipe.ingredients.Count];
+
+        for (int i = 0; i < recipe.ingredients.Count; i++)
+        {
+            slots[i] = Instantiate(slot, transform);
+            var rIngredient = recipe.ingredients[i];
+            slots[i].SetRequirement(rIngredient.item.icon, inventory.CountOf(rIngredient.item), rIngredient.amount);
+        }
+    }
+
+    public void DestroyStationUI()
+    {
+        Destroy(this.GameObject());
     }
 }

@@ -4065,6 +4065,14 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1504416993}
@@ -4073,12 +4081,36 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 320105858}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 132085119}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Repair
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: CompleteObjective
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: DestroyStationUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UIStation, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6136204982417567073, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: m_Size.x

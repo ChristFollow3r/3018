@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 public class RepairStation : MonoBehaviour
 {
-    [SerializeField] private RepairRecipe recipe;
+    public RepairRecipe recipe;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerController player;
     [SerializeField] private float interactDistance = 4f;

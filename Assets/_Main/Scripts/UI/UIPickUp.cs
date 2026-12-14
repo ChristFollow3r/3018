@@ -31,6 +31,13 @@ public class UIPickUp : MonoBehaviour
         EnableCanvasGroup(isCloseEnough);
     }
 
+    void LateUpdate()
+    {
+        Vector3 direction = transform.position - player.transform.position;
+        direction.y = 0f;
+        transform.rotation = Quaternion.LookRotation(direction);
+    }
+
     void EnableCanvasGroup(bool enable)
     {
         canvasGroup.alpha = enable == true ? 1 : 0;

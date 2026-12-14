@@ -8,6 +8,7 @@ public class UIPickUp : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI pickUpName;
     [SerializeField] private float uiRange;
+    [SerializeField] private GameObject aura;
     private CanvasGroup canvasGroup;
     private GameObject player;
     private bool isCloseEnough;
@@ -28,7 +29,7 @@ public class UIPickUp : MonoBehaviour
     void Update()
     {
         isCloseEnough = Vector3.Distance(transform.position, player.transform.position) <= uiRange;
-        EnableCanvasGroup(isCloseEnough);
+        EnableVisualFeedback(isCloseEnough);
     }
 
     void LateUpdate()
@@ -38,9 +39,11 @@ public class UIPickUp : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(direction);
     }
 
-    void EnableCanvasGroup(bool enable)
+    void EnableVisualFeedback(bool enable)
     {
         canvasGroup.alpha = enable == true ? 1 : 0;
+        aura.gameObject.SetActive(enable);
+
     }
 
 }

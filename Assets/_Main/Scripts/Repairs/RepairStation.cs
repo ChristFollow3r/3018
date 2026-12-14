@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 public class RepairStation : MonoBehaviour
@@ -7,26 +8,36 @@ public class RepairStation : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private float interactDistance = 4f;
     public UnityEvent onRepaired;
-    public bool isFarFromPlayer;
-    public bool isRepaired;
+    [HideInInspector] public bool isFarFromPlayer;
+    [HideInInspector] public bool isRepaired;
+    [Header("Repair settings")]
+    [SerializeField] private float repairTime;
+    [HideInInspector] public float repairTimer = 0f;
+    private bool isRepairing;
 
     void Update()
     {
         isFarFromPlayer = (player.transform.position - transform.position).sqrMagnitude > interactDistance * interactDistance;
+
         if (isRepaired) return;
         if (!player.input.Player.Interact.WasPressedThisFrame()) return;
         if (isFarFromPlayer) return;
+        if (isRepairing) return;
+        if (!HasIngredients()) return; 
 
-        TryRepair();
+        StartCoroutine(Repair());
     }
 
     private void TryRepair()
     {
-        foreach (var ingredient in recipe.ingredients)
+        
+        if (!HasIngredients())
         {
-            if (inventory.CountOf(ingredient.item) < ingredient.amount) return;
+            repairTimer = 0f;
+            isRepairing = false;
+            return;
         }
-            
+
         foreach (var ingredient in recipe.ingredients)
         {
             inventory.TryConsumeItem(ingredient.item, ingredient.amount);
@@ -34,6 +45,42 @@ public class RepairStation : MonoBehaviour
 
         isRepaired = true;
         onRepaired.Invoke();
+    }
+
+    private bool HasIngredients()
+    {
+        foreach (var ingredient in recipe.ingredients)
+        {
+            if (inventory.CountOf(ingredient.item) < ingredient.amount)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private IEnumerator Repair()
+    {
+        isRepairing = true;
+
+        while (repairTimer < repairTime)
+        {
+            if (!isFarFromPlayer)
+            {
+                repairTimer += Time.deltaTime;
+                yield return null;
+            }
+
+            else
+            {
+                repairTimer = 0f;
+                isRepairing = false;
+                yield break;
+            }
+        }
+
+        TryRepair();
     }
 
 }

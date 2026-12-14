@@ -1,7 +1,7 @@
-using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIStation : MonoBehaviour
 {
@@ -9,6 +9,7 @@ public class UIStation : MonoBehaviour
     [SerializeField] private TextMeshProUGUI objectiveUI;
     [SerializeField] private Objective objective;
     [SerializeField] private UISlot slot;
+    [SerializeField] private Image progressBar;
     private UISlot[] slots;
     private CanvasGroup canvasGroup;
     private RepairStation repairStation;
@@ -38,7 +39,8 @@ public class UIStation : MonoBehaviour
     {
         if (!repairStation.isRepaired)
         {
-            EnableCanvasGroup(!repairStation.isFarFromPlayer);   
+            EnableCanvasGroup(!repairStation.isFarFromPlayer);
+            progressBar.fillAmount = repairStation.repairTimer;   
         }     
     }
 
@@ -72,6 +74,11 @@ public class UIStation : MonoBehaviour
             var rIngredient = recipe.ingredients[i];
             slots[i].SetRequirement(rIngredient.item.icon, inventory.CountOf(rIngredient.item), rIngredient.amount);
         }
+    }
+
+    private void CompletionBar()
+    {
+        
     }
 
     public void DestroyStationUI()

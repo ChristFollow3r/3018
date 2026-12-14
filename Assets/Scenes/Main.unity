@@ -4227,10 +4227,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.size
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
@@ -4244,9 +4264,41 @@ PrefabInstance:
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_Target
+      value: 
       objectReference: {fileID: 132085119}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
@@ -4259,10 +4311,90 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: PlayFinishSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: StopProgressParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
+      value: FinishParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
       value: DestroyStationUI
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1587453305}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartProgressSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: StopProgressParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayCancelSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: StopProgressParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
       value: UIStation, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
@@ -4270,7 +4402,51 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: StationFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
       propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepaired.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairStarted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432448980842267482, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}
+      propertyPath: onRepairedCanceled.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6136204982417567073, guid: cdd46b0c80bc9cd4cb784c4978501d5e, type: 3}

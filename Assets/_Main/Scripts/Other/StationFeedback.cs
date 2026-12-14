@@ -12,24 +12,29 @@ public class StationFeedback : MonoBehaviour
     [SerializeField] private ParticleSystem progressParticles;
     [SerializeField] private ParticleSystem finishParticles;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     #region Sound
-    public void PlayProgressSound()
+    public void StartProgressSound()
     {
-        source.PlayOneShot(progressSound);
+        source.clip = progressSound;
+        source.loop = true;
+        source.Play();
+    }
+
+    public void StopProgressSound()
+    {
+        source.loop = false;
+        source.Stop();
     }
 
     public void PlayFinishSound()
     {
+        StopProgressSound();
         source.PlayOneShot(finishSound);
     }
 
     public void PlayCancelSound()
     {
+        StopProgressSound();
         source.PlayOneShot(canceledSound);
     }
     #endregion
@@ -38,6 +43,11 @@ public class StationFeedback : MonoBehaviour
     public void ProgressParticles()
     {
         progressParticles.Play();
+    }
+
+    public void StopProgressParticles()
+    {
+        progressParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 
     public void FinishParticles()

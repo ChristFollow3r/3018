@@ -7,7 +7,9 @@ public class RepairStation : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerController player;
     [SerializeField] private float interactDistance = 4f;
+    public UnityEvent onRepairStarted;
     public UnityEvent onRepaired;
+    public UnityEvent onRepairedCanceled;
     [HideInInspector] public bool isFarFromPlayer;
     [HideInInspector] public bool isRepaired;
     [Header("Repair settings")]
@@ -37,6 +39,7 @@ public class RepairStation : MonoBehaviour
         {
             repairTimer = 0f;
             isRepairing = false;
+            onRepairedCanceled.Invoke();
             return;
         }
 
@@ -65,6 +68,7 @@ public class RepairStation : MonoBehaviour
     private IEnumerator Repair()
     {
         isRepairing = true;
+        onRepairStarted.Invoke();
 
         while (repairTimer < repairTime)
         {
@@ -78,6 +82,7 @@ public class RepairStation : MonoBehaviour
             {
                 repairTimer = 0f;
                 isRepairing = false;
+                onRepairedCanceled.Invoke();
                 yield break;
             }
         }

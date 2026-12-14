@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ad3e57275a6b0de43a9824c740242730
+guid: 8d3fb2b7b2efad44f9324aafa8ec532b
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 2100000
@@ -8,8 +8,8 @@ NativeFormatImporter:
   assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
-  productId: 363436
-  packageName: Low Poly Sci-Fi Pack
+  productId: 357288
+  packageName: Low Poly Character Pack
   packageVersion: 1.0
   assetPath: Assets/Floreswa/Materials/Light Brown.mat
-  uploadId: 868292
+  uploadId: 851740

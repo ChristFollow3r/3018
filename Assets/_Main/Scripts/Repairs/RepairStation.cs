@@ -24,6 +24,11 @@ public class RepairStation : MonoBehaviour
         isFarFromPlayer = (player.transform.position - transform.position).sqrMagnitude > interactDistance * interactDistance;
 
         if (isRepaired) return;
+        if (!HasIngredients() && player.input.Player.Interact.WasPressedThisFrame()
+            && !isFarFromPlayer)
+        {
+            onRepairedCanceled.Invoke();
+        }
         if (!player.input.Player.Interact.WasPressedThisFrame()) return;
         if (isFarFromPlayer) return;
         if (isRepairing) return;

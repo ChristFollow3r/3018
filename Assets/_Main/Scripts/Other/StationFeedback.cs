@@ -9,50 +9,30 @@ public class StationFeedback : MonoBehaviour
     [SerializeField] private AudioClip canceledSound;
 
     [Header("VFX")]
-    [SerializeField] private ParticleSystem progressParticles;
+    [SerializeField] private ParticleSystem beaconParticles;
     [SerializeField] private ParticleSystem finishParticles;
 
-    #region Sound
-    public void StartProgressSound()
+    public void StartFeedback()
     {
         source.clip = progressSound;
         source.loop = true;
         source.Play();
     }
 
-    public void StopProgressSound()
+    public void FinishFeedback()
     {
         source.loop = false;
         source.Stop();
-    }
-
-    public void PlayFinishSound()
-    {
-        StopProgressSound();
         source.PlayOneShot(finishSound);
-    }
 
-    public void PlayCancelSound()
-    {
-        StopProgressSound();
-        source.PlayOneShot(canceledSound);
-    }
-    #endregion
-
-    #region Particles
-    public void ProgressParticles()
-    {
-        progressParticles.Play();
-    }
-
-    public void StopProgressParticles()
-    {
-        progressParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-    }
-
-    public void FinishParticles()
-    {
+        beaconParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         finishParticles.Play();
     }
-    #endregion
+
+    public void CancelFeedback()
+    {
+        source.loop = false;
+        source.Stop();
+        source.PlayOneShot(canceledSound);
+    }
 }

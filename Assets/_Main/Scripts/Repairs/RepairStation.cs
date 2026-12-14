@@ -12,7 +12,9 @@ public class RepairStation : MonoBehaviour
     [HideInInspector] public bool isRepaired;
     [Header("Repair settings")]
     [SerializeField] private float repairTime;
-    [HideInInspector] public float repairTimer = 0f;
+    private float repairTimer = 0f;
+
+    public float progress => repairTimer > 0f ? repairTimer / repairTime : 0f;
     private bool isRepairing;
 
     void Update()

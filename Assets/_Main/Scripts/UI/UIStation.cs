@@ -40,7 +40,7 @@ public class UIStation : MonoBehaviour
         if (!repairStation.isRepaired)
         {
             EnableCanvasGroup(!repairStation.isFarFromPlayer);
-            progressBar.fillAmount = repairStation.repairTimer;   
+            progressBar.fillAmount = repairStation.progress;   
         }     
     }
 
@@ -74,11 +74,6 @@ public class UIStation : MonoBehaviour
             var rIngredient = recipe.ingredients[i];
             slots[i].SetRequirement(rIngredient.item.icon, inventory.CountOf(rIngredient.item), rIngredient.amount);
         }
-    }
-
-    private void CompletionBar()
-    {
-        
     }
 
     public void DestroyStationUI()

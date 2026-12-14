@@ -12,6 +12,7 @@ public class Radio : MonoBehaviour
     private AudioSource source;
     private bool isOn = false;
 
+    #region Unity events
     void Awake()
     {
         source = GetComponent<AudioSource>();
@@ -28,6 +29,8 @@ public class Radio : MonoBehaviour
             onRadioClicked.Invoke(); // yes duck
         }
     }
+    #endregion
+
     #region Radio methods
     public void Toggle()
     {

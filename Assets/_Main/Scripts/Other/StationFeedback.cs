@@ -11,6 +11,7 @@ public class StationFeedback : MonoBehaviour
     [Header("VFX")]
     [SerializeField] private ParticleSystem beaconParticles;
     [SerializeField] private ParticleSystem finishParticles;
+    [SerializeField] private GameObject finish;
 
     public void StartFeedback()
     {
@@ -26,7 +27,7 @@ public class StationFeedback : MonoBehaviour
         source.PlayOneShot(finishSound);
 
         beaconParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        finishParticles.Play();
+        Instantiate(finishParticles, finish.transform, false);
     }
 
     public void CancelFeedback()

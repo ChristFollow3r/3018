@@ -21,6 +21,14 @@ public class NPC_Brain : MonoBehaviour
         npcText = GetComponentInChildren<TextMeshProUGUI>();
         canvasGroup = GetComponentInChildren<CanvasGroup>();
     }
+
+    void Start()
+    {
+        for (int i = 0; i < dialogue.Length; i++)
+        {
+            Debug.Log(dialogue[i]);
+        }
+    }
     void Update()
     {
         bool isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;

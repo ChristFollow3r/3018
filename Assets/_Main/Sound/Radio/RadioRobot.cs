@@ -11,13 +11,13 @@ public class RadioRobot : MonoBehaviour
     }
     public void Dance()
     {
-        canDance = !canDance;
-        StartCoroutine(Wait());
-        animator.SetBool("canDance", canDance);
+        StartCoroutine(WaitAndDance());
     }
 
-    private IEnumerator Wait()
+    private IEnumerator WaitAndDance()
     {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSecondsRealtime(3f);
+        canDance = !canDance;
+        animator.SetBool("canDance", canDance);
     }
 }

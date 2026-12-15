@@ -48,7 +48,7 @@ public class StepSound : MonoBehaviour
     public void Footstep(AnimationEvent e) // Dam it works. TODO: Check if the player is grounded to play the sound. Done
     {
         if (!player.isGrounded) return;
-        if (e.animatorClipInfo.weight < 0.2f) return;
+        if (e.animatorClipInfo.weight < 0.2f) return;   
         PlayStepSound();
     }
 

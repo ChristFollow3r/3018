@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.AI;
 
 [System.Serializable]
 public class DialogueSet
@@ -14,10 +15,13 @@ public class NPC_Brain : MonoBehaviour
     [SerializeField] private DialogueSet[] dialogues;
     [SerializeField] private PlayerController controller;
     [SerializeField] private float interctDistance = 6f;
+    [SerializeField] private float stopDistance = 2f;
     public UnityEvent onInteraction;
     private Animator animator;
     private TextMeshProUGUI npcText;
     private CanvasGroup canvasGroup;
+    private NavMeshAgent agent;
+    private bool isWalking = false;
     int currentDialogue = 0;
     int currentLine = 0;
     bool isTalking = false;
@@ -27,10 +31,21 @@ public class NPC_Brain : MonoBehaviour
         animator = GetComponent<Animator>();
         npcText = GetComponentInChildren<TextMeshProUGUI>();
         canvasGroup = GetComponentInChildren<CanvasGroup>();
+        agent = GetComponent<NavMeshAgent>();
     }
     void Update()
     {
         bool isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
+        
+        if (isWalking)
+        {
+            animator.SetFloat("velocity", agent.velocity.magnitude);
+            if (agent.remainingDistance <= stopDistance)
+            {
+                isWalking = false;
+            }
+            return;
+        }
 
         EnableUI(isCloseEnough);
         if (controller.input.Player.Interact.IsPressed() && !isTalking && isCloseEnough)
@@ -38,6 +53,7 @@ public class NPC_Brain : MonoBehaviour
             onInteraction.Invoke();
             isTalking = true;
         }
+
     }
 
     void LateUpdate()
@@ -80,6 +96,13 @@ public class NPC_Brain : MonoBehaviour
     }
     #endregion
 
+    #region Paths
+    public void MoveNPC(GameObject target)
+    {
+        agent.SetDestination(target.transform.position);
+        isWalking = true;
+    }
+    #endregion
     void RotateNPC()
     {
         Vector3 direction = transform.position - controller.transform.position;

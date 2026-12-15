@@ -1,26 +1,72 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class NPC_Brain : MonoBehaviour
 {
-    private Animator animator;
+    [SerializeField] private string[] dialogue;
+    [SerializeField] private PlayerController controller;
+    [SerializeField] private float interctDistance = 6f;
     public UnityEvent onInteraction;
+    private Animator animator;
+    private TextMeshProUGUI npcText;
+    private CanvasGroup canvasGroup;
+    int currentLine = 0;
+    bool isTalking = false;
+    #region Unity events
     void Awake()
     {
         animator = GetComponent<Animator>();
-        StartCoroutine(Talk());
+        npcText = GetComponentInChildren<TextMeshProUGUI>();
+        canvasGroup = GetComponentInChildren<CanvasGroup>();
     }
-
     void Update()
     {
-        
+        bool isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
+
+        EnableUI(isCloseEnough);
+        if (controller.input.Player.Interact.IsPressed() && !isTalking && isCloseEnough)
+        {
+            onInteraction.Invoke();
+            isTalking = true;
+        }
     }
 
-    private IEnumerator Talk()
+    void LateUpdate()
     {
-        yield return new WaitForSeconds(5);
+        RotateNPC();
+    }
+    #endregion
+
+    #region Dialogue
+    public void Talk()
+    {
         animator.SetTrigger("isTalking");
-        
+        if (currentLine < dialogue.Length)
+        {
+            npcText.text = dialogue[currentLine];
+            currentLine++;
+        }
+        StartCoroutine(Wait());    
+    }
+
+    private IEnumerator Wait()
+    {
+        yield return new WaitForSeconds(2);
+        isTalking = false;
+    }
+
+    private void EnableUI(bool enable)
+    {
+        canvasGroup.alpha = enable == true ? 1 : 0;
+    }
+    #endregion
+
+    void RotateNPC()
+    {
+        Vector3 direction = transform.position - controller.transform.position;
+        direction.y = 0f;
+        transform.rotation = Quaternion.LookRotation(-direction);
     }
 }

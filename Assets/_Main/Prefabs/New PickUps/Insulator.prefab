@@ -424,7 +424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de7777807ee5e114595ed3571b8e05cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPickUp
-  item: {fileID: 11400000, guid: e7f5a6e145cdc0c4198b73696d9f8d3d, type: 2}
+  item: {fileID: 11400000, guid: ffb57182a5df5e5429d4055e2ae43952, type: 2}
   icon: {fileID: 1993541930620287563}
   pickUpName: {fileID: 6378127922339885723}
   uiRange: 6

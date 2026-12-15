@@ -14,11 +14,7 @@ public class PlayerAnimations : MonoBehaviour
 
     void Locomotion()
     {
-        var playerInput = playerController.input.Player.Move.ReadValue<Vector2>();
-        
-        animator.SetFloat("x", playerInput.x);
-        animator.SetFloat("z", playerInput.y);
-        
+        Vector3 velocity = rb.linearVelocity;   
         animator.SetFloat("velocity", rb.linearVelocity.magnitude);
     }
 

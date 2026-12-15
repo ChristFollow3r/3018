@@ -4,7 +4,7 @@ public class PlayerController : MonoBehaviour
 {
     #region Variables
     [Header("Controller Settings")]
-    [SerializeField] private float speed = 7f;
+    [SerializeField] private float speed = 3f;
     [SerializeField] private float jumpForce = 4f;
     [Header("Others")]
     [SerializeField] private Camera playerCamera;
@@ -61,9 +61,16 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = cameraRight * movement.x + cameraForward * movement.y;
         if (direction.sqrMagnitude > 1f) direction.Normalize();
 
-        Vector3 velocity = direction * speed;
-        velocity.y = rb.linearVelocity.y;
-        rb.linearVelocity = velocity;
+        Vector3 targetVelocity = direction * speed;
+        Vector3 currentVelocity = rb.linearVelocity;
+        Vector3 horizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
+        float acceleration = 25f;
+        float deceleration = 30f;
+
+        float rate = direction.sqrMagnitude > 0.001f ? acceleration : deceleration;
+        horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, rate * Time.fixedDeltaTime);
+
+        rb.linearVelocity = new Vector3(horizontalVelocity.x, currentVelocity.y, horizontalVelocity.z);
 
         if (direction.sqrMagnitude > 0.001f)
         {

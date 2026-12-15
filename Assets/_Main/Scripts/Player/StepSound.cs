@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class StepSound : MonoBehaviour
 {
+    [SerializeField] private PlayerController player;
     [SerializeField] private Terrain terrain;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip[] grassStep;
@@ -34,15 +35,20 @@ public class StepSound : MonoBehaviour
                 break;
 
             case 1:
-                audioSource.PlayOneShot(dirtStep[Random.Range(0, grassStep.Length)], 1);
+                audioSource.PlayOneShot(sandStep[Random.Range(0, sandStep.Length)], 1);
+                break;
+            
+            case 2:
+                audioSource.PlayOneShot(dirtStep[Random.Range(0, dirtStep.Length)], 1);
                 break;
         }
        
     }
 
-    public void Footstep(AnimationEvent e) // Dam it works. TODO: Check if the player is grounded to play the sound
+    public void Footstep(AnimationEvent e) // Dam it works. TODO: Check if the player is grounded to play the sound. Done
     {
-        if (e.animatorClipInfo.weight < 0.5f) return;
+        if (!player.isGrounded) return;
+        if (e.animatorClipInfo.weight < 0.2f) return;
         PlayStepSound();
     }
 

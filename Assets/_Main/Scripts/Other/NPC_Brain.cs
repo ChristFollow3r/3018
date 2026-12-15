@@ -36,11 +36,11 @@ public class NPC_Brain : MonoBehaviour
     void Update()
     {
         bool isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
-        
+
         if (isWalking)
         {
             animator.SetFloat("velocity", agent.velocity.magnitude);
-            if (agent.remainingDistance <= stopDistance)
+            if (!agent.pathPending && agent.remainingDistance <= stopDistance)
             {
                 isWalking = false;
             }
@@ -58,6 +58,7 @@ public class NPC_Brain : MonoBehaviour
 
     void LateUpdate()
     {
+        if (isWalking) return;
         RotateNPC();
     }
     #endregion

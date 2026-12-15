@@ -16,7 +16,7 @@ public class RadioRobot : MonoBehaviour
 
     private IEnumerator WaitAndDance()
     {
-        yield return new WaitForSecondsRealtime(3f);
+        yield return new WaitForSecondsRealtime(4f);
         canDance = !canDance;
         animator.SetBool("canDance", canDance);
     }

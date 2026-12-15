@@ -11,6 +11,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask mask;
     [HideInInspector] public InputSystem_Actions input;
     [HideInInspector] public bool isGrounded;
+    [Header("Water")]
+    [SerializeField] private LayerMask water;
+    [SerializeField] private float waterSpeedMultiplier = 0.5f;
+    private bool inWater = false;
+    [HideInInspector] public bool IsWater(Collider terrain) => terrain.gameObject.layer == LayerMask.NameToLayer("Water");
     private Rigidbody rb;
     private CapsuleCollider collider;
     private bool hasJumped;
@@ -47,6 +52,17 @@ public class PlayerController : MonoBehaviour
         Jump();
     }
 
+    void OnTriggerEnter(Collider other)
+    {
+        IsWater(other);
+        inWater = true;    
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        inWater = false;
+    }
+
     void Locomotion()
     {
         Vector2 movement = input.Player.Move.ReadValue<Vector2>();
@@ -61,7 +77,8 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = cameraRight * movement.x + cameraForward * movement.y;
         if (direction.sqrMagnitude > 1f) direction.Normalize();
 
-        Vector3 targetVelocity = direction * speed;
+        float currentSpeed = inWater ? speed * waterSpeedMultiplier : speed;
+        Vector3 targetVelocity = direction * currentSpeed;
         Vector3 currentVelocity = rb.linearVelocity;
         Vector3 horizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
         float acceleration = 25f;
@@ -79,6 +96,7 @@ public class PlayerController : MonoBehaviour
         }
 
     }
+
 
     void Jump()
     {

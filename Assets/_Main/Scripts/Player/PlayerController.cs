@@ -12,10 +12,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public InputSystem_Actions input;
     [HideInInspector] public bool isGrounded;
     [Header("Water")]
-    [SerializeField] private LayerMask water;
     [SerializeField] private float waterSpeedMultiplier = 0.5f;
     private bool inWater = false;
-    [HideInInspector] public bool IsWater(Collider terrain) => terrain.gameObject.layer == LayerMask.NameToLayer("Water");
+    public bool IsWater(Collider terrain) => terrain.gameObject.layer == LayerMask.NameToLayer("Water");
     private Rigidbody rb;
     private CapsuleCollider collider;
     private bool hasJumped;
@@ -54,13 +53,12 @@ public class PlayerController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        IsWater(other);
-        inWater = true;    
+        if (IsWater(other)) inWater = true;  
     }
 
     void OnTriggerExit(Collider other)
     {
-        inWater = false;
+        if (IsWater(other)) inWater = false;  
     }
 
     void Locomotion()

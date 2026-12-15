@@ -3,15 +3,21 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
+public class DialogueSet
+{
+    public string[] lines;
+}
+
 public class NPC_Brain : MonoBehaviour
 {
-    [SerializeField] private string[] dialogue;
+    [SerializeField] private DialogueSet[] dialogues;
     [SerializeField] private PlayerController controller;
     [SerializeField] private float interctDistance = 6f;
     public UnityEvent onInteraction;
     private Animator animator;
     private TextMeshProUGUI npcText;
     private CanvasGroup canvasGroup;
+    int currentDialogue = 0;
     int currentLine = 0;
     bool isTalking = false;
     #region Unity events
@@ -43,17 +49,27 @@ public class NPC_Brain : MonoBehaviour
     public void Talk()
     {
         animator.SetTrigger("isTalking");
-        if (currentLine < dialogue.Length)
+        string[] lines = dialogues[currentDialogue].lines;
+        if (currentLine < lines.Length)
         {
-            npcText.text = dialogue[currentLine];
+            npcText.text = lines[currentLine];
             currentLine++;
         }
         StartCoroutine(Wait());    
     }
 
+    public void ChangeDialogue()
+    {
+        if (currentDialogue < dialogues.Length)
+        {
+            currentDialogue++;
+            currentLine = 0;
+        }
+    }
+
     private IEnumerator Wait()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1);
         isTalking = false;
     }
 

@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
+[System.Serializable]
 public class DialogueSet
 {
     public string[] lines;

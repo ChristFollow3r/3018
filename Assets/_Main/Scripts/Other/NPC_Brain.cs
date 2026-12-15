@@ -17,6 +17,8 @@ public class NPC_Brain : MonoBehaviour
     [SerializeField] private float interctDistance = 6f;
     [SerializeField] private float stopDistance = 2f;
     public UnityEvent onInteraction;
+    public UnityEvent onActionFinished;
+    public UnityEvent onDialogueFinished;
     private Animator animator;
     private TextMeshProUGUI npcText;
     private CanvasGroup canvasGroup;
@@ -25,6 +27,7 @@ public class NPC_Brain : MonoBehaviour
     int currentDialogue = 0;
     int currentLine = 0;
     bool isTalking = false;
+    bool isCloseEnough;
     #region Unity events
     void Awake()
     {
@@ -32,10 +35,11 @@ public class NPC_Brain : MonoBehaviour
         npcText = GetComponentInChildren<TextMeshProUGUI>();
         canvasGroup = GetComponentInChildren<CanvasGroup>();
         agent = GetComponent<NavMeshAgent>();
+        agent.stoppingDistance = stopDistance;
     }
     void Update()
     {
-        bool isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
+        isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
 
         if (isWalking)
         {
@@ -43,12 +47,15 @@ public class NPC_Brain : MonoBehaviour
             if (!agent.pathPending && agent.remainingDistance <= stopDistance)
             {
                 isWalking = false;
+                agent.velocity = Vector3.zero;
+                agent.ResetPath();
+                onActionFinished.Invoke();
             }
             return;
         }
 
         EnableUI(isCloseEnough);
-        if (controller.input.Player.Interact.IsPressed() && !isTalking && isCloseEnough)
+        if (controller.input.Player.Interact.WasPressedThisFrame() && !isTalking && isCloseEnough)
         {
             onInteraction.Invoke();
             isTalking = true;
@@ -59,6 +66,7 @@ public class NPC_Brain : MonoBehaviour
     void LateUpdate()
     {
         if (isWalking) return;
+        if (!isCloseEnough) return;
         RotateNPC();
     }
     #endregion
@@ -73,12 +81,16 @@ public class NPC_Brain : MonoBehaviour
             npcText.text = lines[currentLine];
             currentLine++;
         }
+        else
+        {
+            onDialogueFinished.Invoke(); // fuck this is a problem. cause there are two things that advance the dialogue. so dialogue can advance too much
+        }
         StartCoroutine(Wait());    
     }
 
     public void ChangeDialogue()
     {
-        if (currentDialogue < dialogues.Length)
+        if (currentDialogue < dialogues.Length - 1)
         {
             currentDialogue++;
             currentLine = 0;

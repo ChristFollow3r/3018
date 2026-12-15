@@ -6,6 +6,7 @@ public class Radio : MonoBehaviour
 {
     [SerializeField] private PlayerController pController;
     [SerializeField] private AudioClip[] music;
+    [SerializeField] private AudioClip radioSounds;
     [SerializeField] private AudioClip clickSound;
     [SerializeField] private float interactDistandce = 4f;
     public UnityEvent onRadioClicked;
@@ -33,6 +34,11 @@ public class Radio : MonoBehaviour
         isOn = !isOn;
         if (isOn) StartRadio();
         else StopRadio();
+    }
+
+    public void PlayRadioSound()
+    {
+        source.PlayOneShot(radioSounds);
     }    
     void PlayMusic()
     {

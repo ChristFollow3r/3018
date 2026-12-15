@@ -41,6 +41,13 @@ public class NPC_Brain : MonoBehaviour
     {
         isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
 
+        EnableUI(isCloseEnough && !isWalking);
+        if (controller.input.Player.Interact.WasPressedThisFrame() && !isTalking && isCloseEnough)
+        {
+            onInteraction.Invoke();
+            isTalking = true;
+        }
+
         if (isWalking)
         {
             animator.SetFloat("velocity", agent.velocity.magnitude);
@@ -54,12 +61,6 @@ public class NPC_Brain : MonoBehaviour
             return;
         }
 
-        EnableUI(isCloseEnough);
-        if (controller.input.Player.Interact.WasPressedThisFrame() && !isTalking && isCloseEnough)
-        {
-            onInteraction.Invoke();
-            isTalking = true;
-        }
 
     }
 
@@ -79,11 +80,7 @@ public class NPC_Brain : MonoBehaviour
         if (currentLine < lines.Length)
         {
             npcText.text = lines[currentLine];
-            currentLine++;
-        }
-        else
-        {
-            onDialogueFinished.Invoke(); // fuck this is a problem. cause there are two things that advance the dialogue. so dialogue can advance too much
+            currentLine++; // Maybe add change dialogue after this idk
         }
         StartCoroutine(Wait());    
     }

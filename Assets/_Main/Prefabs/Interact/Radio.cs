@@ -20,7 +20,7 @@ public class Radio : MonoBehaviour
     void Update()
     {
         bool isCloseEnough = Vector3.Distance(transform.position, pController.transform.position) <= interactDistandce;
-        if (isCloseEnough && pController.input.Player.Interact.IsPressed())
+        if (isCloseEnough && pController.input.Player.Interact.WasPressedThisFrame())
         {
             onRadioClicked.Invoke(); // yes duck
         }

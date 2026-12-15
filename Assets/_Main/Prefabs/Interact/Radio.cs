@@ -31,8 +31,8 @@ public class Radio : MonoBehaviour
     public void Toggle()
     {
         isOn = !isOn;
-        if (isOn) PlayMusic();
-        else StopMusic();
+        if (isOn) StartRadio();
+        else StopRadio();
     }    
     void PlayMusic()
     {

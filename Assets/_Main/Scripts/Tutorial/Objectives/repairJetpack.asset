@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 766256cd80188f94889e3f424d989d81, type: 3}
   m_Name: repairJetpack
   m_EditorClassIdentifier: Assembly-CSharp::Objective
-  objective: Repair your jetpack
+  objective: Repair your suit

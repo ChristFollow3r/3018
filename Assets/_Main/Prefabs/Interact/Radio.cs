@@ -17,10 +17,6 @@ public class Radio : MonoBehaviour
     {
         source = GetComponent<AudioSource>();
     }
-    void OnDisable()
-    {
-        StopRadio();
-    }
     void Update()
     {
         bool isCloseEnough = Vector3.Distance(transform.position, pController.transform.position) <= interactDistandce;

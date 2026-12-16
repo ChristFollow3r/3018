@@ -40,6 +40,7 @@ public class NPC_Brain : MonoBehaviour
     void Update()
     {
         isCloseEnough = Vector3.Distance(transform.position, controller.transform.position) <= interctDistance;
+        Debug.Log($"vel: {agent.velocity.magnitude:F2} | remaining: {agent.remainingDistance:F2} | isWalking: {isWalking}");// TEMP
 
         EnableUI(isCloseEnough && !isWalking);
         if (controller.input.Player.Interact.WasPressedThisFrame() && !isTalking && isCloseEnough)

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: repairFluxCapacitor
   m_EditorClassIdentifier: Assembly-CSharp::Objective
   objective: Repair the flux capacitor
-  tip: Find the scattered pieces around the spaceship
+  tip: Look around the spaceship for the items

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Audio;
+using System;
 
 public class SettingsInGame : MonoBehaviour
 {
@@ -17,12 +18,15 @@ public class SettingsInGame : MonoBehaviour
     [SerializeField] private Slider master;
     [SerializeField] private Slider ambient;
     [SerializeField] private Slider vfx;
+
+    [SerializeField] private GameObject panel;
     public void OpenMenu()
     {
         currentObjective.enabled = false;
         tipText.enabled = false;
         tutorialText.enabled = false;
         inventoryUI.SetActive(false);
+        panel.SetActive(true);
         menuButton.enabled = false;
     }
 
@@ -32,6 +36,7 @@ public class SettingsInGame : MonoBehaviour
         tipText.enabled = true;
         tutorialText.enabled = true;
         inventoryUI.SetActive(true);
+        panel.SetActive(false);
         menuButton.enabled = true;
     }
 

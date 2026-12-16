@@ -8,6 +8,7 @@ using UnityEngine.AI;
 public class DialogueSet
 {
     public string[] lines;
+    public UnityEvent onFinished;
 }
 
 public class NPC_Brain : MonoBehaviour
@@ -83,6 +84,10 @@ public class NPC_Brain : MonoBehaviour
         {
             npcText.text = lines[currentLine];
             currentLine++; // Maybe add change dialogue after this idk
+            if (currentLine == lines.Length - 1)
+            {
+                dialogues[currentDialogue].onFinished.Invoke();
+            }
         }
         StartCoroutine(Wait());    
     }

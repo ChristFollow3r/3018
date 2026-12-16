@@ -1,16 +1,60 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.Audio;
 
 public class SettingsInGame : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private TextMeshProUGUI currentObjective;
+    [SerializeField] private TextMeshProUGUI tipText;
+    [SerializeField] private TextMeshProUGUI tutorialText;
+    [SerializeField] private Button menuButton;
+
+
+    [SerializeField] private AudioMixer worldMixer;
+    [SerializeField] private Slider master;
+    [SerializeField] private Slider ambient;
+    [SerializeField] private Slider vfx;
+
+
     void Start()
     {
-        
+        master.onValueChanged.AddListener(v => SetVolume("MasterVolume", v));
+        ambient.onValueChanged.AddListener(v => SetVolume("AmbientVolume", v));
+        vfx.onValueChanged.AddListener(v => SetVolume("VFXVolume", v));
+    }
+    public void OpenMenu()
+    {
+        currentObjective.enabled = false;
+        tipText.enabled = false;
+        tutorialText.enabled = false;
+        menuButton.enabled = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void CloseMenu()
     {
-        
+        currentObjective.enabled = true;
+        tipText.enabled = true;
+        tutorialText.enabled = true;
+        menuButton.enabled = true;
     }
+
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+
+    public void MainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    private void SetVolume(string bruh, float value)
+    {
+        worldMixer.SetFloat(bruh, Mathf.Log10(value) * 20f); // Ni p**** idea de que hace log10, john, thanks
+    }
+
+
+
 }

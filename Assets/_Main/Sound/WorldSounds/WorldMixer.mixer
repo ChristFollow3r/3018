@@ -67,7 +67,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 96d8fae371252084a9948c55fd1cfab4
+    name: Ambient
+  - guid: 138b07dc447a2b44dac71cc43867ff0d
+    name: Master
+  - guid: 3db31dfd755b7f64287a684b335f5843
+    name: VFX
   m_AudioMixerGroupViews:
   - guids:
     - 410a32b57bbbb7345939ebadf757f2de

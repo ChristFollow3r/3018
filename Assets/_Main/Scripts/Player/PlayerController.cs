@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public bool isGrounded;
     [Header("Water")]
     [SerializeField] private float waterSpeedMultiplier = 0.5f;
+    [Header("Hardcoded shit")]
+    [SerializeField] private AudioSource source;
+    [SerializeField] private AudioClip jumpGrunt;
     private bool inWater = false;
     public bool IsWater(Collider terrain) => terrain.gameObject.layer == LayerMask.NameToLayer("Water");
     private Rigidbody rb;
@@ -117,7 +120,7 @@ public class PlayerController : MonoBehaviour
     void Jump()
     {
         if (!hasJumped) return;
-
+        source.PlayOneShot(jumpGrunt);
         rb.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
         hasJumped = false;
     }

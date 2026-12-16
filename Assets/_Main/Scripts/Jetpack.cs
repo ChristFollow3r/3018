@@ -10,8 +10,10 @@ public class Jetpack : MonoBehaviour
     [Header("Jetpack Settings")]
     [SerializeField] private float impulseForce = 3f;
     [SerializeField] private float maxFuelAmount = 30f;
+    private float thrustMultiplier = 0f;
     private float currentFuelAmount = 0f;
     private bool canFly;
+    private bool wasFlying;
     #endregion
 
     #region Unity Events
@@ -26,19 +28,42 @@ public class Jetpack : MonoBehaviour
         canFly = currentFuelAmount > 0 && controller.input.Player.Jump.IsInProgress();
     }
 
+
     void FixedUpdate()
     {
-        if (canFly && isRepaired)
+        bool isFlying = canFly && isRepaired;
+
+        if (isFlying)
         {
+
+            if (!wasFlying && rb.linearVelocity.y < 0f)
+            {
+                Vector3 velocity = rb.linearVelocity;
+                velocity.y = 0f;
+                rb.linearVelocity = velocity;
+            }
+
             Propulse();
         }
+
+        else
+        {
+            thrustMultiplier = 0f;
+        }
+
+        wasFlying = isFlying;
     }
     #endregion
 
     private void Propulse() // TODO: Reset linearVelocity.y in the rigidbody whenever space is pressed
     {
         currentFuelAmount -= Time.deltaTime;
-        rb.AddForce(Vector3.up * impulseForce, ForceMode.Force);
+
+        thrustMultiplier = Mathf.MoveTowards(thrustMultiplier, 1f, Time.fixedDeltaTime / 0.16f); // Pray that it works
+
+        if (rb.linearVelocity.y > 10f) return;
+        rb.AddForce(Vector3.up * impulseForce * thrustMultiplier, ForceMode.Acceleration);
+
     }
 
     public void Repair()

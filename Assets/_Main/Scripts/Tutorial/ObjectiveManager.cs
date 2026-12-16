@@ -9,6 +9,8 @@ public class ObjectiveManager : MonoBehaviour
     [SerializeField] private List<Objective> objectives;
     [SerializeField] private TextMeshProUGUI objectiveText;
     [SerializeField] private TextMeshProUGUI tipText;
+    [SerializeField] private AudioSource source;
+    [SerializeField] private AudioClip objectiveSound;
     private int current = 0;
     public event Action OnObjectiveChanged;
     public bool IsCurrentObjective(Objective objective) => objectives[current] == objective;
@@ -38,6 +40,7 @@ public class ObjectiveManager : MonoBehaviour
         current++;
         objectiveText.text = CurrentObjective();
         tipText.text = CurrentTip();
+        source.PlayOneShot(objectiveSound);
         OnObjectiveChanged?.Invoke();
     }
 }

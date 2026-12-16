@@ -9,6 +9,7 @@ public class SettingsInGame : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentObjective;
     [SerializeField] private TextMeshProUGUI tipText;
     [SerializeField] private TextMeshProUGUI tutorialText;
+    [SerializeField] private GameObject inventoryUI;
     [SerializeField] private Button menuButton;
 
 
@@ -16,19 +17,12 @@ public class SettingsInGame : MonoBehaviour
     [SerializeField] private Slider master;
     [SerializeField] private Slider ambient;
     [SerializeField] private Slider vfx;
-
-
-    void Start()
-    {
-        master.onValueChanged.AddListener(v => SetVolume("MasterVolume", v));
-        ambient.onValueChanged.AddListener(v => SetVolume("AmbientVolume", v));
-        vfx.onValueChanged.AddListener(v => SetVolume("VFXVolume", v));
-    }
     public void OpenMenu()
     {
         currentObjective.enabled = false;
         tipText.enabled = false;
         tutorialText.enabled = false;
+        inventoryUI.SetActive(false);
         menuButton.enabled = false;
     }
 
@@ -37,6 +31,7 @@ public class SettingsInGame : MonoBehaviour
         currentObjective.enabled = true;
         tipText.enabled = true;
         tutorialText.enabled = true;
+        inventoryUI.SetActive(true);
         menuButton.enabled = true;
     }
 
@@ -50,6 +45,10 @@ public class SettingsInGame : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+
+    public void SetMaster(float v) => SetVolume("Master", v);
+    public void SetAmbient(float v) => SetVolume("Ambient", v);
+    public void SetVFX(float v) => SetVolume("VFX", v);
     private void SetVolume(string bruh, float value)
     {
         worldMixer.SetFloat(bruh, Mathf.Log10(value) * 20f); // Ni p**** idea de que hace log10, john, thanks

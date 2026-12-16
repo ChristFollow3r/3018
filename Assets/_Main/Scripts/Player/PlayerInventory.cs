@@ -8,6 +8,7 @@ public class PlayerInventory : MonoBehaviour
     public int size => InventorySize;
     public InventorySlot[] inventory;
     public event Action onInventoryChanged;
+    public event Action<ItemDefinition> onItemAdded; 
     public UnityEvent onItemPickedUp;
 
     #region Unity methods
@@ -40,6 +41,7 @@ public class PlayerInventory : MonoBehaviour
                 Debug.Log("Added " + itemDefinition.id + " to an occupied inventory slot. Added: " + itemDefinition.gatherAmount);
                 onInventoryChanged?.Invoke();
                 onItemPickedUp.Invoke();
+                onItemAdded?.Invoke(itemDefinition);
                 return true;
             }
         }

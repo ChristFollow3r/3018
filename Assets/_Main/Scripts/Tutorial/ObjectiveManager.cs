@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,11 +10,14 @@ public class ObjectiveManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI objectiveText;
     [SerializeField] private TextMeshProUGUI tipText;
     private int current = 0;
+    public event Action OnObjectiveChanged;
+    public bool IsCurrentObjective(Objective objective) => objectives[current] == objective;
 
     void Start()
     {
         objectiveText.text = CurrentObjective();
         tipText.text = CurrentTip();
+        OnObjectiveChanged?.Invoke();
     }
 
     private string CurrentObjective()
@@ -33,5 +37,7 @@ public class ObjectiveManager : MonoBehaviour
         
         current++;
         objectiveText.text = CurrentObjective();
+        tipText.text = CurrentTip();
+        OnObjectiveChanged?.Invoke();
     }
 }

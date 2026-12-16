@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     // But if you are grading them? It means pure incompetence
     public UnityEvent onWalkedEnough;
     private float walkTimer = 0f;
+    private bool done = false;
 
     #endregion
 
@@ -93,10 +94,15 @@ public class PlayerController : MonoBehaviour
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, rate * Time.fixedDeltaTime);
 
         rb.linearVelocity = new Vector3(horizontalVelocity.x, currentVelocity.y, horizontalVelocity.z);
-        if (rb.linearVelocity.magnitude > 0.1)
+        if (rb.linearVelocity.magnitude > 0.1 && !done)
         {
             walkTimer += Time.fixedDeltaTime;
-            if (walkTimer > 12f) onWalkedEnough.Invoke();
+            if (walkTimer > 12f)
+            {
+                onWalkedEnough.Invoke();
+                walkTimer = 0f;
+                done = true;
+            }
         }
 
         if (direction.sqrMagnitude > 0.001f)

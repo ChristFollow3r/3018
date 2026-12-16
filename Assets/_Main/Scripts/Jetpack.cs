@@ -10,6 +10,7 @@ public class Jetpack : MonoBehaviour
     [Header("Jetpack Settings")]
     [SerializeField] private float impulseForce = 3f;
     [SerializeField] private float maxFuelAmount = 30f;
+    [SerializeField] private AudioSource thrustSound;
     private float thrustMultiplier = 0f;
     private float currentFuelAmount = 0f;
     private bool canFly;
@@ -30,29 +31,38 @@ public class Jetpack : MonoBehaviour
 
 
     void FixedUpdate()
+{
+    bool isFlying = canFly && isRepaired;
+
+    if (isFlying)
     {
-        bool isFlying = canFly && isRepaired;
-
-        if (isFlying)
+        if (!wasFlying)
         {
+            thrustSound.Play(); // fuck
 
-            if (!wasFlying && rb.linearVelocity.y < 0f)
+            if (rb.linearVelocity.y < 0f)
             {
                 Vector3 velocity = rb.linearVelocity;
                 velocity.y = 0f;
                 rb.linearVelocity = velocity;
             }
-
-            Propulse();
         }
 
-        else
-        {
-            thrustMultiplier = 0f;
-        }
-
-        wasFlying = isFlying;
+        Propulse();
     }
+    
+    else
+    {
+        thrustMultiplier = 0f;
+
+        if (wasFlying)
+        {
+            thrustSound.Stop(); // And double fuck
+        }
+    }
+
+    wasFlying = isFlying;
+}
     #endregion
 
     private void Propulse() // TODO: Reset linearVelocity.y in the rigidbody whenever space is pressed

@@ -10,15 +10,20 @@ public class CollectObjectTrigger : MonoBehaviour
 
     void OnEnable()
     {
-        inventory.onItemAdded += CheckItem;
+        inventory.onItemAdded += OnItemAdded;
+        objectives.OnObjectiveChanged += Check;
+        Check();
     }
 
     void OnDisable()
     {
-        inventory.onItemAdded -= CheckItem;
+        inventory.onItemAdded -= OnItemAdded;
+        objectives.OnObjectiveChanged -= Check;
     }
 
-    private void CheckItem(ItemDefinition added)
+    private void OnItemAdded(ItemDefinition fuck) => Check();
+
+    private void Check()
     {
         if (inventory.CountOf(item) >= amount)
         {

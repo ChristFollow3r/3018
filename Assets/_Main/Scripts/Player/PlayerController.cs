@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
@@ -18,6 +19,12 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private CapsuleCollider collider;
     private bool hasJumped;
+
+    // Imagine needing a tutorial for walking around. I mean I can understand if you never played videogames
+    // But if you are grading them? It means pure incompetence
+    public UnityEvent onWalkedEnough;
+    private float walkTimer = 0f;
+
     #endregion
 
     void Awake()
@@ -86,6 +93,11 @@ public class PlayerController : MonoBehaviour
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, rate * Time.fixedDeltaTime);
 
         rb.linearVelocity = new Vector3(horizontalVelocity.x, currentVelocity.y, horizontalVelocity.z);
+        if (rb.linearVelocity.magnitude > 0.1)
+        {
+            walkTimer += Time.fixedDeltaTime;
+            if (walkTimer > 12f) onWalkedEnough.Invoke();
+        }
 
         if (direction.sqrMagnitude > 0.001f)
         {

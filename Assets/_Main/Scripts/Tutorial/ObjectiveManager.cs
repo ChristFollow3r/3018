@@ -6,22 +6,24 @@ using UnityEngine.Events;
 public class ObjectiveManager : MonoBehaviour
 {
     [SerializeField] private List<Objective> objectives;
-    private TextMeshProUGUI objectiveText;
+    [SerializeField] private TextMeshProUGUI objectiveText;
+    [SerializeField] private TextMeshProUGUI tipText;
     private int current = 0;
-
-    void Awake()
-    {
-        objectiveText = GetComponent<TextMeshProUGUI>();
-    }
 
     void Start()
     {
         objectiveText.text = CurrentObjective();
+        tipText.text = CurrentTip();
     }
 
     private string CurrentObjective()
     {
         return objectives[current].objective;
+    }
+
+    private string CurrentTip()
+    {
+        return objectives[current].tip;
     }
 
     public void CompleteObjective(Objective completed)

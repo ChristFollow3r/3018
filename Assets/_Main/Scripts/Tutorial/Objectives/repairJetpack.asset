@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: repairJetpack
   m_EditorClassIdentifier: Assembly-CSharp::Objective
   objective: Repair your suit
+  tip: Look around the settlement for materials

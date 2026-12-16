@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: jetpakcFuel
   m_EditorClassIdentifier: Assembly-CSharp::Objective
   objective: Find fuel for the jetpack
+  tip: Look outside the camp for fuel tanks

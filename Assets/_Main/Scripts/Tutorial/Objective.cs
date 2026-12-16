@@ -4,4 +4,5 @@ using UnityEngine;
 public class Objective : ScriptableObject
 {
     public string objective;
+    public string tip;
 }

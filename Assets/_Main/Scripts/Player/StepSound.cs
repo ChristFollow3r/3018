@@ -8,6 +8,7 @@ public class StepSound : MonoBehaviour
     [SerializeField] private AudioClip[] grassStep;
     [SerializeField] private AudioClip[] dirtStep;
     [SerializeField] private AudioClip[] sandStep;
+    [SerializeField] private AudioClip[] waterStep;
 
     private void PlayStepSound()
     {
@@ -41,6 +42,10 @@ public class StepSound : MonoBehaviour
             case 2:
                 audioSource.PlayOneShot(dirtStep[Random.Range(0, dirtStep.Length)], 1);
                 break;
+            case 3:
+                audioSource.PlayOneShot(waterStep[Random.Range(0, waterStep.Length)], 1);
+                break;
+
         }
        
     }

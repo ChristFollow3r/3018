@@ -47,14 +47,15 @@ public class NPC_Brain : MonoBehaviour
             onInteraction.Invoke();
             isTalking = true;
         }
+            
+        animator.SetFloat("velocity", agent.velocity.magnitude);
 
         if (isWalking)
         {
-            animator.SetFloat("velocity", agent.velocity.magnitude);
             if (!agent.pathPending && agent.remainingDistance <= stopDistance)
             {
                 isWalking = false;
-                agent.velocity = Vector3.zero;
+                //agent.velocity = Vector3.zero;
                 agent.ResetPath();
                 onActionFinished.Invoke();
             }

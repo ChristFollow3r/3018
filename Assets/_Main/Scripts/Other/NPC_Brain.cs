@@ -84,7 +84,7 @@ public class NPC_Brain : MonoBehaviour
         {
             npcText.text = lines[currentLine];
             currentLine++; // Maybe add change dialogue after this idk
-            if (currentLine == lines.Length - 1)
+            if (currentLine == lines.Length)
             {
                 dialogues[currentDialogue].onFinished.Invoke();
             }

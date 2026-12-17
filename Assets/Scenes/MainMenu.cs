@@ -4,6 +4,8 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject credits;
     [SerializeField] private GameObject regularPanel;
+    [SerializeField] private AudioSource source;
+    [SerializeField] private AudioClip buttonSound;
     public void LoadScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
@@ -24,5 +26,10 @@ public class MainMenu : MonoBehaviour
     {
         credits.SetActive(false);
         regularPanel.SetActive(true);
+    }
+
+    public void PlayButtonSound()
+    {
+        source.PlayOneShot(buttonSound);
     }
 }

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2052828083403826190}
   - component: {fileID: 2618944534273625730}
   - component: {fileID: 4310257502401741943}
+  - component: {fileID: 4666372688935239827}
   m_Layer: 0
   m_Name: NF_Prop_Pine_03
   m_TagString: Untagged
@@ -136,6 +137,29 @@ LODGroup:
     - renderer: {fileID: 5249536719973340582}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!136 &4666372688935239827
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539834043468121563}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6833527
+  m_Height: 2.273012
+  m_Direction: 1
+  m_Center: {x: 0.0728322, y: 1.136506, z: -0.02132234}
 --- !u!1 &5293384750648163430
 GameObject:
   m_ObjectHideFlags: 0

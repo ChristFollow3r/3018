@@ -318,7 +318,7 @@ MonoBehaviour:
     All assets below were obtained from
     the Unity Asset Store.
 
-    
+
 
     2D Strategy Game Icons - RavenmoreArt
 
@@ -327,61 +327,60 @@ MonoBehaviour:
 
     Bones & Skulls Props Pack - Reedlik
 
-    Cartoon FX
-    Remaster Free - Jean Moreno
+    Cartoon FX Remaster
+    Free - Jean Moreno
 
-    FREE Low Poly Sci-Fi Greenhouse Demo / Cosmic
+    FREE Low Poly Sci-Fi Greenhouse Demo / Cosmic Retro -
+    The PolynestLab
+
+    FREE Low Poly Sci-Fi Laboratory 2 Environment Demo / Cosmic
     Retro - The PolynestLab
 
-    FREE Low Poly Sci-Fi Laboratory 2 Environment Demo
-    / Cosmic Retro - The PolynestLab
+    FREE Low Poly Sci-Fi Reactor Environment Demo /
+    Cosmic Retro - The PolynestLab
 
-    FREE Low Poly Sci-Fi Reactor Environment
-    Demo / Cosmic Retro - The PolynestLab
+    Free Mining Pack - Low Poly Ores, Gems, Tools
+    & Props - Pure Poly
 
-    Free Mining Pack - Low Poly Ores,
-    Gems, Tools & Props - Pure Poly
+    Free Quick Effects Vol. 1 - Gabriel Aguiar Prod
 
-    Free Quick Effects Vol. 1 - Gabriel Aguiar
-    Prod
+    Free
+    Stylized Hand-Painted Skybox - BD Studios
 
-    Free Stylized Hand-Painted Skybox - BD Studios
-
-    GanzSe FREE Camping
-    - Fantasy Low Poly Props - GanzSe
+    GanzSe FREE Camping - Fantasy
+    Low Poly Props - GanzSe
 
     Human Basic Motions FREE - Kevin Iglesias
 
     Low
     Poly Character Pack - Floreswa
 
-    Low Poly Monster Character Pack - Small
-    Hearth Studios
+    Low Poly Monster Character Pack - Small Hearth
+    Studios
 
     Low Poly Simple Medieval Props - JustCreate
 
-    Low-Poly
-    Sci-Fi Pack - Floreswa
+    Low-Poly Sci-Fi
+    Pack - Floreswa
 
     Pure Volumetric Fog - BK
 
-    Rain Maker - 2D and
-    3D Rain Particle System for Unity - Digital Ruby (Jeff Johnson)
+    Rain Maker - 2D and 3D Rain
+    Particle System for Unity - Digital Ruby (Jeff Johnson)
 
-    STYLIZED
-    Fantasy Armory - Low Poly 3D Art - Daniel Mistage
+    STYLIZED Fantasy
+    Armory - Low Poly 3D Art - Daniel Mistage
 
-    Various Attitudes animations
-    (Motion Cast - FREE01) - Motion Cast
+    Various Attitudes animations (Motion
+    Cast - FREE01) - Motion Cast
 
-    Willowwood - Free Low Poly Nature
-    Pack - BluBluGames
+    Willowwood - Free Low Poly Nature Pack - BluBluGames
 
 
-    Music - Lucas Balanzo (except for the gagnam style)
+    Music
+    - Lucas Balanzo (except for the gagnam style)
 
-    Ambient
-    sounds and VFX - Soundsnap'
+    Ambient sounds and VFX - Soundsnap'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 59ee34472c5892a4196858080cc2141e, type: 2}
   m_sharedMaterial: {fileID: -7472687217148228796, guid: 59ee34472c5892a4196858080cc2141e, type: 2}
@@ -1293,6 +1292,7 @@ GameObject:
   - component: {fileID: 1339267644}
   - component: {fileID: 1339267643}
   - component: {fileID: 1339267642}
+  - component: {fileID: 1339267645}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1374,6 +1374,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1339267645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339267641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1343030139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1526,6 +1570,7 @@ GameObject:
   - component: {fileID: 1433611380}
   - component: {fileID: 1433611379}
   - component: {fileID: 1433611383}
+  - component: {fileID: 1433611384}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1632,6 +1677,105 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   credits: {fileID: 2107910128}
   regularPanel: {fileID: 1081584832}
+  source: {fileID: 1433611384}
+  buttonSound: {fileID: 8300000, guid: 5077deec7d98bf344be63244b157114d, type: 3}
+--- !u!82 &1433611384
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433611378}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1500726033
 GameObject:
   m_ObjectHideFlags: 0

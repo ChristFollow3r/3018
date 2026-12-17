@@ -12,6 +12,7 @@ public class SettingsInGame : MonoBehaviour
     [SerializeField] private TextMeshProUGUI tutorialText;
     [SerializeField] private GameObject inventoryUI;
     [SerializeField] private Button menuButton;
+    [SerializeField] private Button openSettings;
 
 
     [SerializeField] private AudioMixer worldMixer;
@@ -31,6 +32,7 @@ public class SettingsInGame : MonoBehaviour
         inventoryUI.SetActive(false);
         panel.SetActive(true);
         menuButton.enabled = false;
+        openSettings.enabled = false;
     }
 
     public void CloseMenu()
@@ -41,6 +43,7 @@ public class SettingsInGame : MonoBehaviour
         inventoryUI.SetActive(true);
         panel.SetActive(false);
         menuButton.enabled = true;
+        openSettings.enabled = true;
     }
 
     public void ExitGame()

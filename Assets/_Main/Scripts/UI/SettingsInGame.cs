@@ -20,6 +20,9 @@ public class SettingsInGame : MonoBehaviour
     [SerializeField] private Slider vfx;
 
     [SerializeField] private GameObject panel;
+
+    [SerializeField] private AudioSource source;
+    [SerializeField] private AudioClip buttonSound;
     public void OpenMenu()
     {
         currentObjective.enabled = false;
@@ -59,6 +62,10 @@ public class SettingsInGame : MonoBehaviour
         worldMixer.SetFloat(bruh, Mathf.Log10(value) * 20f); // Ni p**** idea de que hace log10, john, thanks
     }
 
+    public void PlayButtonSound()
+    {
+        source.PlayOneShot(buttonSound);
+    }
 
 
 }
